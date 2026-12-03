@@ -157,7 +157,7 @@ def process_rental_file(spec):
         elif spec["type"] == "molit_apt":
             header = None
             for row in reader:
-                if row and "시군구" in row and "전용면적(㎡)" in row:
+                if row and "시군구" in row and ("전용면적(㎡)" in row or "계약면적(㎡)" in row):
                     header = row
                     break
             if not header:
@@ -165,7 +165,8 @@ def process_rental_file(spec):
 
             idx_area = header.index("시군구")
             idx_kind = header.index("전월세구분")
-            idx_sqm = header.index("전용면적(㎡)")
+            sqm_col = "전용면적(㎡)" if "전용면적(㎡)" in header else "계약면적(㎡)"
+            idx_sqm = header.index(sqm_col)
             idx_dep = header.index("보증금(만원)")
             idx_mon = header.index("월세금(만원)")
             idx_ren = header.index("계약구분")
